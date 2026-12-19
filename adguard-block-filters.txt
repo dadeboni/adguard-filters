@@ -44,6 +44,8 @@
 ! allowlisted for user_child devices only, unaffected by this client-scoped rule
 ||applovin.com^$client='Dom\'s Iphone'|'Tailscale VPN'
 ||applovin.io^$client='Dom\'s Iphone'|'Tailscale VPN'
+||applvn.com^$client='Dom\'s Iphone'|'Tailscale VPN'
+||axon.ai^$client='Dom\'s Iphone'|'Tailscale VPN'
 ! ironSource / Unity LevelPlay mediation
 ||supersonicads.com^$client='Dom\'s Iphone'|'Tailscale VPN'
 ||ironsrc.com^$client='Dom\'s Iphone'|'Tailscale VPN'
