@@ -82,3 +82,4 @@
 ! ===== SEEN LIVE IN MEOWDOKU QUERY LOG Dec 19, 2026 =====
 ||nexverse.ai^$client='Dom\'s Iphone'|'Tailscale VPN'
 ||iqzonertb.live^$client='Dom\'s Iphone'|'Tailscale VPN'
+||qntv.io^$client='Dom\'s Iphone'|'Tailscale VPN'
