@@ -78,3 +78,7 @@
 ! Retargeting
 ||criteo.com^$client='Dom\'s Iphone'|'Tailscale VPN'
 ||criteo.net^$client='Dom\'s Iphone'|'Tailscale VPN'
+!
+! ===== SEEN LIVE IN MEOWDOKU QUERY LOG Dec 19, 2026 =====
+||nexverse.ai^$client='Dom\'s Iphone'|'Tailscale VPN'
+||iqzonertb.live^$client='Dom\'s Iphone'|'Tailscale VPN'
