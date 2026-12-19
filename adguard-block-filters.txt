@@ -3,6 +3,8 @@
 ! Added to AdGuard Home under Filters -> DNS blocklists.
 ! Scoped to Dom's devices only, so other clients are unaffected.
 ! Generated: November 12, 2026
+! Homepage: https://github.com/dadeboni/adguard-filters
+! Expires: 1 day
 !
 ! NOT blocked on purpose (needed or already allowlisted):
 !   *.a2z.com (allowlisted for work), graph.facebook.com, googleapis/gstatic maps,
@@ -36,3 +38,40 @@
 ||4dvertible.com^$client='Dom\'s Iphone'|'Tailscale VPN'
 ||lazybumblebee.com^$client='Dom\'s Iphone'|'Tailscale VPN'
 ||ad-host-backup-america.oss-us-west-1.aliyuncs.com^$client='Dom\'s Iphone'|'Tailscale VPN'
+!
+! ===== ADDED Dec 19, 2026 (major mobile ad networks missing from this list) =====
+! AppLovin - biggest mobile game ad network; note sts.applovin.com stays
+! allowlisted for user_child devices only, unaffected by this client-scoped rule
+||applovin.com^$client='Dom\'s Iphone'|'Tailscale VPN'
+||applovin.io^$client='Dom\'s Iphone'|'Tailscale VPN'
+! ironSource / Unity LevelPlay mediation
+||supersonicads.com^$client='Dom\'s Iphone'|'Tailscale VPN'
+||ironsrc.com^$client='Dom\'s Iphone'|'Tailscale VPN'
+! Chartboost
+||chartboost.com^$client='Dom\'s Iphone'|'Tailscale VPN'
+! Liftoff / Vungle
+||vungle.com^$client='Dom\'s Iphone'|'Tailscale VPN'
+||liftoff.io^$client='Dom\'s Iphone'|'Tailscale VPN'
+! Digital Turbine / Fyber
+||fyber.com^$client='Dom\'s Iphone'|'Tailscale VPN'
+! BidMachine
+||bidmachine.io^$client='Dom\'s Iphone'|'Tailscale VPN'
+! Google ad serving (ad.doubleclick.net already above)
+||googleads.g.doubleclick.net^$client='Dom\'s Iphone'|'Tailscale VPN'
+||securepubads.g.doubleclick.net^$client='Dom\'s Iphone'|'Tailscale VPN'
+||pagead2.googlesyndication.com^$client='Dom\'s Iphone'|'Tailscale VPN'
+! Programmatic exchanges that show up in apps/webviews
+||smartadserver.com^$client='Dom\'s Iphone'|'Tailscale VPN'
+||casalemedia.com^$client='Dom\'s Iphone'|'Tailscale VPN'
+||rubiconproject.com^$client='Dom\'s Iphone'|'Tailscale VPN'
+||pubmatic.com^$client='Dom\'s Iphone'|'Tailscale VPN'
+||openx.net^$client='Dom\'s Iphone'|'Tailscale VPN'
+||33across.com^$client='Dom\'s Iphone'|'Tailscale VPN'
+||triplelift.com^$client='Dom\'s Iphone'|'Tailscale VPN'
+||sharethrough.com^$client='Dom\'s Iphone'|'Tailscale VPN'
+! Native/content recommendation
+||taboola.com^$client='Dom\'s Iphone'|'Tailscale VPN'
+||outbrain.com^$client='Dom\'s Iphone'|'Tailscale VPN'
+! Retargeting
+||criteo.com^$client='Dom\'s Iphone'|'Tailscale VPN'
+||criteo.net^$client='Dom\'s Iphone'|'Tailscale VPN'

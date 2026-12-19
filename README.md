@@ -1,118 +1,75 @@
-# AdGuard Allowlist
+# AdGuard Filters
 
-An AdGuard Home allowlist focused on enabling work-related services and essential functionality on mobile devices while maintaining ad blocking elsewhere.
+Personal AdGuard Home filter lists: an allowlist that keeps work/streaming/Apple
+services working, and a blocklist that catches mobile game ad networks getting
+past the main lists. Rules are scoped by client where it matters, so the kids'
+and Meg's devices are mostly unaffected.
 
-## Overview
+## Files
 
-This allowlist is designed to:
-- Enable critical work services (AWS, Microsoft 365, Slack, etc.)
-- Allow streaming services (Apple Music, TikTok)
-- Prevent breaking important functionality (Reddit, Facebook Graph API, banking sites)
-- Support device-specific rules for different users and VPN connections
-- Use client tags for child safety controls
+### `adguard-allowlist.txt`
+Enables:
+- **Work**: AWS/Amazon corporate domains, Microsoft 365/Teams/SharePoint, Slack, Ping Identity
+- **Streaming/social on Dom's devices**: TikTok, Apple Music, Reddit
+- **Apple system services**: push notifications, iCloud, location services, App Store
+- **Finance/shopping**: Bank of America, TurboTax/Intuit, Instacart, eBay tracking
+- **Child-tagged devices** (`user_child`): game ad/reward SDKs so kids' games function
 
-## What's Included
+### `adguard-block-filters.txt`
+Blocks mobile ad networks (Amazon APS, TikTok Pangle, Mintegral, InMobi,
+Xandr, Unity, AppLovin, ironSource, Chartboost, Vungle, Fyber, Google ad
+serving, programmatic exchanges, Taboola/Outbrain, Criteo) **only for
+Dom's iPhone and the Tailscale VPN client**.
 
-### Work & Productivity Services
-- **Amazon/AWS**: Full AWS ecosystem, Amazon corporate domains
-- **Microsoft**: Office 365, Teams, OneDrive, SharePoint, Azure, Outlook
-- **Communication**: Slack, email tracking links (Anthem, Intuit, etc.)
-- **Finance**: Bank of America, TurboTax, Instacart
-
-### Consumer Services
-- **Social Media**: Reddit, Facebook Graph API
-- **Streaming**: Apple Music, TikTok (device-specific)
-- **Shopping**: eBay tracking services
-- **Apple Services**: iCloud, push notifications, location services, device management
-
-### Device-Specific Rules
-Rules are configured for specific clients:
-- **Dom's iPhone**: TikTok services, Apple Music, analytics
-- **Tailscale VPN**: TikTok services, Apple Music, Reddit
-- **Specific IP (192.168.86.27)**: Reddit analytics, app analytics
-- **Child User Tag**: Gaming ads, Firebase services with safety controls
+Deliberately not blocked: `a2z.com` (work), `graph.facebook.com`,
+Google APIs/maps, TikTok analytics (allowlisted), `ring.com`,
+`sponsored-ads.amazon.com`.
 
 ## Installation
 
-### Adding to AdGuard Home
+Add each file as a custom list so AdGuard Home auto-updates it:
 
-1. Copy the contents of the allowlist file
-2. Navigate to **Filters → Custom filtering rules** in your AdGuard Home dashboard
-3. Paste the rules into the text box
-4. Click **Save**
+1. **Filters → DNS allowlists → Add allowlist → Add a custom list**
+   `https://raw.githubusercontent.com/dadeboni/adguard-filters/main/adguard-allowlist.txt`
+2. **Filters → DNS blocklists → Add blocklist → Add a custom list**
+   `https://raw.githubusercontent.com/dadeboni/adguard-filters/main/adguard-block-filters.txt`
 
-### Adding as a Filter List
+Alternatively paste the contents into **Filters → Custom filtering rules**.
 
-Alternatively, you can add this as a custom filter list:
+## Customizing
 
-1. Go to **Filters → DNS allowlists**
-2. Click **Add allowlist → Add a custom list**
-3. Enter the URL to this repository's raw file
-4. Click **Save**
+Many rules use `$client='Name'` to scope them to specific devices. Update the
+names to match your AdGuard Home clients (**Settings → Client settings**):
 
-## Customizing for Your Setup
+- `Dom\'s Iphone` — note the escaped apostrophe; unescaped quotes can make
+  AdGuard Home reject the rule
+- `Meg\'s Iphone`
+- `Tailscale VPN`
+- `192.168.86.27` — a specific device IP
 
-### Changing Client Names
+Multiple clients can share one rule: `$client='A'|'B'`.
+Child rules use `$ctag='user_child'` — assign that tag under
+**Settings → Client tags**, or delete that section.
 
-Many rules in this list use `$client='Client Name'` to apply rules to specific devices. You'll need to update these to match your device names in AdGuard Home.
+## Syntax notes
 
-**Find your client names:**
-1. Go to **Settings → DNS settings → Client tags and blocked services**
-2. Look at your configured client names
+- `@@||domain.com^$important` — allowlist (unblock), takes priority
+- `||domain.com^` — block; also matches **all subdomains**, so separate
+  `*.domain.com` rules are redundant
+- `$client='name'` / `$ctag='tag'` — scope to a client or client tag
 
-**Update the rules:**
-Replace client names in the rules:
-- `Dom's Iphone` → Your iPhone name
-- `Tailscale VPN` → Your VPN client name
-- `192.168.86.27` → Your device's IP address
+## Caution
 
-**Example:**
-```
-# Original rule
-@@||tiktokcdn-us.com^$client='Dom's Iphone'
-
-# Change to your device
-@@||tiktokcdn-us.com^$client='My iPhone'
-```
-
-### Removing Client-Specific Rules
-
-If you don't need device-specific rules, you can either:
-1. Delete the `$client='...'` portion to apply the rule globally
-2. Remove entire sections you don't need (like TikTok if you don't use it)
-
-### Using Client Tags
-
-Some rules use `$ctag='user_child'` for parental controls. To use these:
-
-1. Set up client tags in **Settings → Client tags**
-2. Assign the `user_child` tag to appropriate devices
-3. Keep or remove these rules based on your needs
-
-## Rule Syntax
-
-Rules use AdGuard Home syntax:
-- `@@||domain.com^$important` - Allowlist rule (unblocks domain)
-- `||domain.com^$important` - Blocklist rule (blocks domain)
-- `$client='name'` - Apply rule to specific client
-- `$ctag='tag'` - Apply rule to clients with specific tag
-- `*.domain.com` - Wildcard for all subdomains
-
-## Important Notes
-
-- Rules marked with `$important` take priority over other filters
-- Wildcard rules (`*`) allow all subdomains
-- Test rules after adding to ensure services work as expected
-- Some rules are redundant (both wildcard and specific domains) for reliability
-
-## Contributing
-
-If you find issues or have suggestions for additional services that should be allowed, feel free to open an issue or submit a pull request.
+The Microsoft section allowlists `azurewebsites.net` and `windows.net`
+wholesale. Those host arbitrary customer content, so anything hosted there is
+unblocked too. Narrow to specific hostnames if nothing breaks. Same idea for
+the child-tag section: it intentionally lets ad SDKs through on kids' devices
+so games work — delete it if you'd rather block ads there.
 
 ## License
 
-This is free and unencumbered software released into the public domain. Use it however you'd like.
+Public domain. Use however you'd like.
 
 ---
 
-**Last Updated:** January 20, 2026
+**Last Updated:** December 19, 2026
