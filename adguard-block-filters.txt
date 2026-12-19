@@ -83,3 +83,6 @@
 ||nexverse.ai^$client='Dom\'s Iphone'|'Tailscale VPN'
 ||iqzonertb.live^$client='Dom\'s Iphone'|'Tailscale VPN'
 ||qntv.io^$client='Dom\'s Iphone'|'Tailscale VPN'
+||playablefactory.com^$client='Dom\'s Iphone'|'Tailscale VPN'
+||ads.brave.com^$client='Dom\'s Iphone'|'Tailscale VPN'
+||bytedance.map.fastly.net^$client='Dom\'s Iphone'|'Tailscale VPN'
