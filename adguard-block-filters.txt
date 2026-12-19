@@ -75,8 +75,3 @@
 ! Retargeting
 ||criteo.com^$client='Dom\'s Iphone'|'Tailscale VPN'
 ||criteo.net^$client='Dom\'s Iphone'|'Tailscale VPN'
-!
-! ===== META AUDIENCE NETWORK (seen live in Meowdoku, Dec 19, 2026) =====
-! Facebook's in-app ad network rides on facebook.com subdomains.
-! Surgical blocks only - www/graph.facebook.com stay allowlisted for the FB app.
-
