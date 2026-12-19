@@ -141,3 +141,58 @@
 ! ===== APPLE PUSH NOTIFICATIONS - ALL DEVICES =====
 @@||push.apple.com^$important
 @@||perf.bblmw.com^$important
+!
+! ===== SHOPPING APPS - MEG'S IPHONE ONLY =====
+! Retail apps/sites that break when ad/tracking domains are blocked.
+! Scoped to Meg's phone so everyone else keeps full blocking.
+! Target
+@@||target.com^$client='Meg\'s Iphone'
+@@||targetimg1.com^$client='Meg\'s Iphone'
+@@||target.scene7.com^$client='Meg\'s Iphone'
+! Walmart
+@@||walmart.com^$client='Meg\'s Iphone'
+@@||walmartimages.com^$client='Meg\'s Iphone'
+! Amazon shopping (app + product images)
+@@||amazon.com^$client='Meg\'s Iphone'
+@@||media-amazon.com^$client='Meg\'s Iphone'
+@@||images-amazon.com^$client='Meg\'s Iphone'
+@@||ssl-images-amazon.com^$client='Meg\'s Iphone'
+! Kohl's, Macy's, Nordstrom, Best Buy
+@@||kohls.com^$client='Meg\'s Iphone'
+@@||macys.com^$client='Meg\'s Iphone'
+@@||macysassets.com^$client='Meg\'s Iphone'
+@@||nordstrom.com^$client='Meg\'s Iphone'
+@@||nordstrommedia.com^$client='Meg\'s Iphone'
+@@||bestbuy.com^$client='Meg\'s Iphone'
+@@||bbystatic.com^$client='Meg\'s Iphone'
+! Ulta, Sephora
+@@||ulta.com^$client='Meg\'s Iphone'
+@@||sephora.com^$client='Meg\'s Iphone'
+! Gap / Old Navy / Athleta / Banana Republic
+@@||gap.com^$client='Meg\'s Iphone'
+@@||oldnavy.com^$client='Meg\'s Iphone'
+@@||athleta.com^$client='Meg\'s Iphone'
+@@||bananarepublic.com^$client='Meg\'s Iphone'
+@@||gapinc.com^$client='Meg\'s Iphone'
+! Nike, Etsy, Wayfair
+@@||nike.com^$client='Meg\'s Iphone'
+@@||etsy.com^$client='Meg\'s Iphone'
+@@||etsystatic.com^$client='Meg\'s Iphone'
+@@||wayfair.com^$client='Meg\'s Iphone'
+@@||wayfaircdn.com^$client='Meg\'s Iphone'
+! Home Depot, Lowe's
+@@||homedepot.com^$client='Meg\'s Iphone'
+@@||homedepot-static.com^$client='Meg\'s Iphone'
+@@||lowes.com^$client='Meg\'s Iphone'
+! CVS, Walgreens
+@@||cvs.com^$client='Meg\'s Iphone'
+@@||walgreens.com^$client='Meg\'s Iphone'
+! Grocery / delivery / coffee apps
+@@||instacart.com^$client='Meg\'s Iphone'
+@@||doordash.com^$client='Meg\'s Iphone'
+@@||starbucks.com^$client='Meg\'s Iphone'
+! Shopping link/affiliate redirects (email deals, cashback portals)
+@@||linksynergy.com^$client='Meg\'s Iphone'
+@@||rakuten.com^$client='Meg\'s Iphone'
+@@||shopstyle.com^$client='Meg\'s Iphone'
+@@||attn.tv^$client='Meg\'s Iphone'
