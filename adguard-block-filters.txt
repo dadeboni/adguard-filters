@@ -79,6 +79,4 @@
 ! ===== META AUDIENCE NETWORK (seen live in Meowdoku, Dec 19, 2026) =====
 ! Facebook's in-app ad network rides on facebook.com subdomains.
 ! Surgical blocks only - www/graph.facebook.com stay allowlisted for the FB app.
-||c10r.facebook.com^$client='Dom\'s Iphone'|'Tailscale VPN'
-||an.facebook.com^$client='Dom\'s Iphone'|'Tailscale VPN'
-||audience-network.facebook.com^$client='Dom\'s Iphone'|'Tailscale VPN'
+
