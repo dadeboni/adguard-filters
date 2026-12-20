@@ -46,7 +46,6 @@
 ||applovin.io^$client='Dom\'s Iphone'|'Tailscale VPN'
 ||applvn.com^$client='Dom\'s Iphone'|'Tailscale VPN'
 ||axon.ai^$client='Dom\'s Iphone'|'Tailscale VPN'
-||aaplimg.com^$client='Dom\'s Iphone'|'Tailscale VPN'
 ! ironSource / Unity LevelPlay mediation
 ||supersonicads.com^$client='Dom\'s Iphone'|'Tailscale VPN'
 ||ironsrc.com^$client='Dom\'s Iphone'|'Tailscale VPN'
@@ -86,3 +85,16 @@
 ||playablefactory.com^$client='Dom\'s Iphone'|'Tailscale VPN'
 ||ads.brave.com^$client='Dom\'s Iphone'|'Tailscale VPN'
 ||bytedance.map.fastly.net^$client='Dom\'s Iphone'|'Tailscale VPN'
+!
+! ===== OBSERVED ALLOWED in full query-log export Dec 20, 2026 =====
+||servedbyopenx.org^$client='Dom\'s Iphone'|'Tailscale VPN'
+||dotomi.com^$client='Dom\'s Iphone'|'Tailscale VPN'
+||akiads.net^$client='Dom\'s Iphone'|'Tailscale VPN'
+||algogear.com^$client='Dom\'s Iphone'|'Tailscale VPN'
+||irosig.io^$client='Dom\'s Iphone'|'Tailscale VPN'
+||bid-algorix.com^$client='Dom\'s Iphone'|'Tailscale VPN'
+||personaly.bid^$client='Dom\'s Iphone'|'Tailscale VPN'
+||mosspf.com^$client='Dom\'s Iphone'|'Tailscale VPN'
+||skmads.com^$client='Dom\'s Iphone'|'Tailscale VPN'
+||craftsmanplus.com^$client='Dom\'s Iphone'|'Tailscale VPN'
+||googleadservices.com^$client='Dom\'s Iphone'|'Tailscale VPN'
